@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    display: flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    color: white;
+    padding: 25px 20px;
+    position: fixed;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    color: #cbd5f5;
+}
+
+.nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* ===== MAIN ===== */
+.main {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+    background: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.search input {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    width: 260px;
+    outline: none;
+}
+
+.user {
+    font-weight: 500;
+}
+
+/* ===== CONTENT ===== */
+.content {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+/* ===== MAIN CARD ===== */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ===== RIGHT PANEL ===== */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ===== YOUTUBE ===== */
+.youtube iframe {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* ===== VIDEO ===== */
+video {
+    margin-top: 15px;
+    border-radius: 15px;
+    border: 3px solid #6366f1;
+}
+
+/* ===== EMOTION ===== */
+.emotion {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* ===== ALERT ===== */
+.alert {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    display: none;
+    font-size: 14px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin: 20px 30px;
+    padding: 15px;
+    text-align: center;
+    background: #0f172a;
+    color: white;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🎓 Student Panel</div>
+    <div class="nav">
+        <a href="#">📊 Dashboard</a>
+        <a href="#">📅 Attendance</a>
+        <a href="#">📈 Grades</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="search">
+            <input type="text" placeholder="Search anything...">
+        </div>
+        <div class="user">Hello, Student 👋</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- MAIN CAMERA CARD -->
+        <div class="card">
+            <h2>Live Class Monitoring</h2>
+            <br>
+
+            <div id="nameSection">
+                <input type="text" id="studentName" placeholder="Enter your name">
+                <br><br>
+                <button onclick="startClass()">Start Class</button>
+            </div>
+
+            <div id="cameraSection" style="display:none;">
+                <h3 id="welcome"></h3>
+                <video id="video" width="400" height="280" autoplay muted></video>
+                <div class="emotion" id="emotionText"></div>
+                <div class="alert" id="alertBox"></div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="panel">
+
+            <!-- YOUTUBE -->
+            <div class="card youtube">
+                <h4>📺 Quick Learning</h4>
+                <br>
+                <iframe height="180"
+                src="https://www.youtube.com/embed/3fumBcKC6RE"
+                allowfullscreen></iframe>
+            </div>
+
+            <!-- TIPS -->
+            <div class="card">
+                <h4>📚 Study Tips</h4>
+                <br>
+                <p>✔ Stay consistent</p>
+                <p>✔ Avoid distractions</p>
+                <p>✔ Practice daily</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        🎯 Best of luck for your studies! Keep pushing forward 🚀
+    </footer>
+
+</div>
+
+<script>
+const emotions = ["Happy", "Confused", "Sleepy", "Attentive", "Bored"];
+let studentName = "";
+
+function startClass() {
+    studentName = document.getElementById("studentName").value.trim();
+    if (!studentName) return alert("Enter name");
+
+    document.getElementById("nameSection").style.display = "none";
+    document.getElementById("cameraSection").style.display = "block";
+    document.getElementById("welcome").innerText = "Hello, " + studentName;
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        document.getElementById("video").srcObject = stream;
+        setInterval(detectEmotion, 3000);
+    });
+}
+
+function detectEmotion() {
+    let e = emotions[Math.floor(Math.random()*emotions.length)];
+    document.getElementById("emotionText").innerText = "Emotion: " + e;
+
+    let alertBox = document.getElementById("alertBox");
+
+    if(e==="Sleepy"){
+        alertBox.style.display="block";
+        alertBox.style.background="#fee2e2";
+        alertBox.innerText="⚠ You look sleepy!";
+    }
+    else{
+        alertBox.style.display="none";
+    }
+}
+</script>
+
+</body>
+</html>
